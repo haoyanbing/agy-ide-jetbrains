@@ -1,0 +1,15 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IntelliJ IDEA / Gradle / Kotlin
+.gradle/
+.idea/
+.intellijPlatform/
+.kotlin/
+build/
+out/
+*.iml
+*.log
