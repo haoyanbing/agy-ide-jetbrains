@@ -98,11 +98,13 @@ private class AgyIdeStatusBarWidget(
             bridge.paused -> "Bridge: Paused (port ${bridge.serverPort})"
             snapshot?.activeEditor != null -> {
                 val ed = snapshot.activeEditor
+                val fileName = ed.relativePath.substringAfterLast('/').substringAfterLast('\\')
                 val sel = ed.selection
                 if (sel != null) {
-                    "Synced: ${ed.relativePath}:${sel.startLine}-${sel.endLine}"
+                    val range = if (sel.startLine == sel.endLine) "${sel.startLine}" else "${sel.startLine}-${sel.endLine}"
+                    "Synced: $fileName:$range"
                 } else {
-                    "Synced: ${ed.relativePath}:${ed.cursor.line} (cursor)"
+                    "Synced: $fileName:${ed.cursor.line} (cursor)"
                 }
             }
             else -> "Bridge: Running on 127.0.0.1:${bridge.serverPort}"

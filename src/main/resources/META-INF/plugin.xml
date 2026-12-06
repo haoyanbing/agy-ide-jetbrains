@@ -1,20 +1,31 @@
 <idea-plugin>
     <id>io.github.haoyanbing.agyide</id>
     <name>AGY IDE</name>
-    <vendor email="haoyanbing@users.noreply.github.com" url="https://github.com/haoyanbing">haoyanbing</vendor>
+    <vendor email="haoyanbingbing@gmail.com" url="https://github.com/haoyanbing">haoyanbing</vendor>
 
     <description><![CDATA[
-    <p>Bridges IntelliJ Platform IDEs with <b>Antigravity CLI (agy)</b> so your active editor file, cursor position, and selected code are automatically shared with your CLI session via <code>/ide</code>.</p>
+    <p><b>AGY IDE</b> connects IntelliJ Platform IDEs (IntelliJ IDEA, GoLand, WebStorm, PyCharm, and more) with <b>Antigravity CLI (<code>agy</code>)</b> so your active editor file, cursor position, and selected code are shared seamlessly with your CLI session via <code>/ide</code>.</p>
+
+    <h3>Key Features</h3>
     <ul>
-      <li><b>Real-time selection &amp; cursor sync</b>: Reads live in-memory editor content (including unsaved edits).</li>
-      <li><b>Automatic workspace matching</b>: Pairs each AGY CLI terminal with the matching open IDE project.</li>
-      <li><b>Local &amp; private</b>: Loopback-only HTTP server with per-session random token authentication and project-boundary isolation.</li>
+      <li><b>Real-time selection &amp; cursor sync</b>: Captures live in-memory editor content (including unsaved edits) and falls back to cursor location when no text is selected.</li>
+      <li><b>Automatic workspace pairing</b>: Matches each Antigravity CLI session to the corresponding open IDE project automatically, with manual switching or pausing anytime.</li>
+      <li><b>Minimal status bar indicator</b>: Displays a monochrome status icon in the bottom status bar; click to view the currently synced <code>file:line</code>, pause/resume sync, or open settings.</li>
+      <li><b>Local &amp; private by default</b>: Runs a loopback-only (<code>127.0.0.1</code>) HTTP server with a per-session random token, owner-only discovery files, configurable selection truncation limits, and project-boundary isolation.</li>
     </ul>
+
+    <h3>Quick Start</h3>
+    <ol>
+      <li>Install this plugin in your JetBrains IDE (settings available under <b>Settings | Tools | AGY IDE</b>).</li>
+      <li>Install the companion Antigravity CLI plugin: <a href="https://github.com/haoyanbing/agy-ide">agy-ide</a> (<code>agy plugin install https://github.com/haoyanbing/agy-ide</code>).</li>
+      <li>Select any code in the IDE and prompt <code>agy</code> in the same project directory — your selection context is attached automatically.</li>
+    </ol>
     ]]></description>
 
     <change-notes><![CDATA[
     <ul>
-      <li>0.0.1: Initial release with live active file, cursor, and selection sync over local authenticated loopback HTTP, status bar icon indicator, and settings panel.</li>
+      <li><b>0.0.2</b>: Replaced plugin and status bar icons with monochrome AGY line-art icons (light &amp; dark themes), shortened popup synced file indicator to <code>filename:line</code>, added JetBrains Marketplace verification and CI/release workflows, and improved compatibility across 2024.2–2026.3+.</li>
+      <li><b>0.0.1</b>: Initial release featuring live active file, cursor, and selection sync over authenticated loopback HTTP, status bar indicator, and settings panel under <i>Settings | Tools | AGY IDE</i>.</li>
     </ul>
     ]]></change-notes>
 

@@ -5,11 +5,11 @@ IntelliJ Platform IDE（IntelliJ IDEA、GoLand、WebStorm、PyCharm、CLion 等�
 ## 核心功能
 
 - **实时捕获选区与光标**：监听编辑器选区、光标与文档变化（文档编辑 100ms 防抖），直接读取内存中的最新文本（无需先保存文件）；未划选文本时自动降级同步光标所在行号。
-- **底部状态栏极简图标**：在 IDE 底部状态栏显示一个轻量图标，通过右下角状态点一眼识别服务状态：
-  - **绿点**：本地桥接服务运行中
-  - **黄点**：选区同步已暂停
-  - **灰点**：服务已关闭
-  - 悬停查看端口与当前同步文件，点击打开快捷菜单（查看当前选区、暂停/恢复同步、打开设置）。
+- **底部状态栏极简线条图标**：在 IDE 底部状态栏显示单色 AGY 线条图标（适配浅色/深色主题），通过线条形态一眼识别服务状态：
+  - **常规线条**：本地桥接服务运行中
+  - **淡化线条 + `||`**：选区同步已暂停
+  - **淡化线条 + 斜杠**：服务已关闭
+  - 悬停查看端口与当前同步文件，点击打开快捷菜单（查看当前同步的 `文件名:行号`、暂停/恢复同步、打开设置）。
 - **本地安全隔离**：
   - HTTP 服务严格绑定 `127.0.0.1` 随机空闲端口，零第三方运行时依赖。
   - 每次启动生成 32 字节随机 `X-Auth-Token` 常量时间鉴权，发现文件 `~/.agy-ide/instances/<pid>.json` 仅本用户可读写（`0600`），IDE 关闭时自动清理。
@@ -28,7 +28,7 @@ IntelliJ Platform IDE（IntelliJ IDEA、GoLand、WebStorm、PyCharm、CLion 等�
 需要 JDK 21 环境：
 
 ```bash
-git clone -b v0.0.1 https://github.com/haoyanbing/agy-ide-jetbrains.git
+git clone https://github.com/haoyanbing/agy-ide-jetbrains.git
 cd agy-ide-jetbrains
 
 # 标准构建（基于 IntelliJ Platform 2024.2.5 SDK）
@@ -38,12 +38,12 @@ cd agy-ide-jetbrains
 ./gradlew test buildPlugin -PlocalIdePath="/Applications/IntelliJ IDEA.app"
 ```
 
-构建完成后会在 `build/distributions/` 下生成插件安装包（`agy-ide-jetbrains-0.0.1.zip`）：
+构建完成后会在 `build/distributions/` 下生成插件安装包（`agy-ide-jetbrains-<version>.zip`）：
 
 1. 打开 IntelliJ IDEA → **Settings / Preferences → Plugins**
 2. 点击右上角 **⚙️ → Install Plugin from Disk...**
-3. 选择 `build/distributions/agy-ide-jetbrains-0.0.1.zip` 并重启 IDE
-4. 重启后底部状态栏出现带小绿点的 AGY 图标即表示桥接服务已就绪
+3. 选择 `build/distributions/agy-ide-jetbrains-<version>.zip` 并重启 IDE
+4. 重启后底部状态栏出现单色 AGY 线条图标即表示桥接服务已就绪
 
 ## 配置说明
 
